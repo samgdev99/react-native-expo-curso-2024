@@ -1,34 +1,34 @@
 import { useEffect, useState } from "react";
 
 import { FlatList, View, ScrollView, ActivityIndicator } from "react-native";
-import { getLatestGames } from "../lib/metacritic";
+import { getCharacters } from "../lib/dragonball";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { AnimatedGameCard } from "./GameCard";
+import { AnimatedCharacterCard } from "./CharacterCard";
 import { Logo } from "./Logo";
 
 export function Main() {
-  const [games, setGames] = useState([]);
+  const [characters, setCharacters] = useState([]);
   const insets = useSafeAreaInsets();
 
   useEffect(() => {
-    getLatestGames().then((games) => {
-      setGames(games);
+    getCharacters().then((characters) => {
+      setCharacters(characters);
     });
   }, []);
 
   return (
     <View style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}>
-      <View style={{ marginBottom: 20 }}>
-        <Logo />
+      <View style={{ marginBottom: 20, alignItems: "center" }}>
+        <Logo size={100}/>
       </View>
-      {games.length === 0 ? (
+      {characters.length === 0 ? (
         <ActivityIndicator color={"#fff"} size={"large"} />
       ) : (
         <FlatList
-          data={games}
-          keyExtractor={(game) => game.slug}
+          data={characters}
+          keyExtractor={(character) => character.id}
           renderItem={({ item, index }) => (
-            <AnimatedGameCard game={item} index={index} />
+            <AnimatedCharacterCard character={item} index={index} />
           )}
         />
       )}
