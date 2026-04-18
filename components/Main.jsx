@@ -5,6 +5,8 @@ import { getCharacters } from "../lib/dragonball";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AnimatedCharacterCard } from "./CharacterCard";
 import { Logo } from "./Logo";
+import { Link } from "expo-router";
+import { Screen } from "./Screen";
 
 export function Main() {
   const [characters, setCharacters] = useState([]);
@@ -17,10 +19,7 @@ export function Main() {
   }, []);
 
   return (
-    <View style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}>
-      <View style={{ marginBottom: 20, alignItems: "center" }}>
-        <Logo size={100}/>
-      </View>
+    <Screen>
       {characters.length === 0 ? (
         <ActivityIndicator color={"#fff"} size={"large"} />
       ) : (
@@ -32,6 +31,6 @@ export function Main() {
           )}
         />
       )}
-    </View>
+    </Screen>
   );
 }
